@@ -4,8 +4,8 @@
     "description": "独立轻量 RE0(re0.me) 每日/赌狗签到，支持随机时间窗、签到历史与 Cloudflare 浏览器自动化",
     "version": "1.0.2",
     "icon": "https://raw.githubusercontent.com/jxxghp/MoviePilot-Frontend/main/public/logo.png",
-    "author": "MoviePilot",
-    "repository": "",
+    "author": "liu281657985",
+    "repository": "https://github.com/liu281657985/Re0Checkin",
     "plugin_id": "Re0Checkin"
   }
 }
