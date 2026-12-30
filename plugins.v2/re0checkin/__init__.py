@@ -34,9 +34,9 @@ class Re0Checkin(_PluginBase):
     # 插件描述
     plugin_desc = "独立轻量 RE0(re0.me) 每日/赌狗签到，支持随机时间窗与 Cloudflare 浏览器自动化"
     # 插件图标
-    plugin_icon = "https://raw.githubusercontent.com/jxxghp/MoviePilot-Frontend/main/public/logo.png"
+    plugin_icon = "https://chn.picui.cn/15109/2026/12/30/6b3473a853840.jpg"
     # 插件版本
-    plugin_version = "1.0.3"
+    plugin_version = "1.0.4"
     # 插件作者
     plugin_author = "liu281657985"
     # 作者主页
