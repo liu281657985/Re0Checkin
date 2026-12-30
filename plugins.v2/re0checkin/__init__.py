@@ -36,11 +36,11 @@ class Re0Checkin(_PluginBase):
     # 插件图标
     plugin_icon = "https://raw.githubusercontent.com/jxxghp/MoviePilot-Frontend/main/public/logo.png"
     # 插件版本
-    plugin_version = "1.0.2"
+    plugin_version = "1.0.3"
     # 插件作者
-    plugin_author = "MoviePilot"
+    plugin_author = "liu281657985"
     # 作者主页
-    author_url = "https://github.com/jxxghp/MoviePilot"
+    author_url = "https://github.com/liu281657985/Re0Checkin"
     # 插件配置项ID前缀
     plugin_config_prefix = "re0checkin_"
     # 加载顺序
