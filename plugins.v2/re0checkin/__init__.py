@@ -375,19 +375,7 @@ class Re0Checkin(_PluginBase):
         latest = next((r for r in history if isinstance(r, dict)), None)
         latest_status = str((latest or {}).get("status") or "暂无记录")
 
-        items = []
-        for row in history:
-            if not isinstance(row, dict):
-                continue
-            items.append(
-                {
-                    "time": str(row.get("time") or "—"),
-                    "type": str(row.get("type") or "—"),
-                    "trigger": str(row.get("trigger") or "—"),
-                    "status": str(row.get("status") or "—"),
-                    "detail": str(row.get("detail") or "—"),
-                }
-            )
+        rows = [row for row in history if isinstance(row, dict)]
 
         summary_cards = [
             self._stat_card("签到模式", mode_text, "mdi-tune-variant", "primary"),
@@ -397,7 +385,7 @@ class Re0Checkin(_PluginBase):
             self._stat_card("今日记录", str(today_n), "mdi-calendar-today", "info"),
             self._stat_card("历史成功", str(success_n), "mdi-check-circle", "success"),
             self._stat_card("历史失败", str(fail_n), "mdi-alert-circle", "error"),
-            self._stat_card("历史总数", str(len(items)), "mdi-history", "primary"),
+            self._stat_card("历史总数", str(len(rows)), "mdi-history", "primary"),
         ]
 
         body: List[dict] = [
@@ -584,6 +572,17 @@ class Re0Checkin(_PluginBase):
         title = (
             "RE0 手动签到完成但积分减少"
             if ok and is_negative_checkin_result(detail)
+            else "RE0 手动签到" + ("成功" if ok else "失败")
+        )
+        self.post_message(
+            channel=event_data.get("channel"),
+            source=event_data.get("source"),
+            mtype=NotificationType.Plugin,
+            title=title,
+            text="\n" + detail + "\n",
+            userid=event_data.get("user") or event_data.get("userid"),
+        )
+    if ok and is_negative_checkin_result(detail)
             else "RE0 手动签到" + ("成功" if ok else "失败")
         )
         self.post_message(
