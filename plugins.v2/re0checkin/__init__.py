@@ -582,14 +582,3 @@ class Re0Checkin(_PluginBase):
             text="\n" + detail + "\n",
             userid=event_data.get("user") or event_data.get("userid"),
         )
-    if ok and is_negative_checkin_result(detail)
-            else "RE0 手动签到" + ("成功" if ok else "失败")
-        )
-        self.post_message(
-            channel=event_data.get("channel"),
-            source=event_data.get("source"),
-            mtype=NotificationType.Plugin,
-            title=title,
-            text="\n" + detail + "\n",
-            userid=event_data.get("user") or event_data.get("userid"),
-        )
