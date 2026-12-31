@@ -2,7 +2,7 @@
   "Re0Checkin": {
     "name": "RE0签到",
     "description": "独立轻量 RE0(re0.me) 每日/赌狗签到，支持随机时间窗、签到历史与 Cloudflare 浏览器自动化",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "icon": "https://chn.picui.cn/15109/2026/12/30/6b3473a853840.jpg",
     "author": "liu281657985",
     "repository": "https://github.com/liu281657985/Re0Checkin",
