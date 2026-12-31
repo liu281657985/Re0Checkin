@@ -34,9 +34,9 @@ class Re0Checkin(_PluginBase):
     # 插件图标
     plugin_icon = "https://chn.picui.cn/15109/2026/12/30/6b3473a853840.jpg"
     # 插件版本
-    plugin_version = "1.0.5"
+    plugin_version = "1.0.6"
     # 插件作者
-    plugin_author = "liu281657985"
+    plugin_author = "YElysia"
     # 作者主页
     author_url = "https://github.com/liu281657985/Re0Checkin"
     # 插件配置项ID前缀
