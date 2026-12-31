@@ -19,8 +19,6 @@ from .scheduler import KEY_HISTORY, KEY_LAST_DONE, KEY_NEXT_RUN, make_scheduler_
 
 # 签到历史保留条数
 _HISTORY_MAX = 200
-# 详情页表格默认每页条数
-_PAGE_SIZE = 10
 
 _CHECKIN_MODE_OPTIONS = [
     {"title": "每日签到", "value": "daily"},
@@ -410,7 +408,7 @@ class Re0Checkin(_PluginBase):
             }
         ]
 
-        if not items:
+        if not rows:
             body.append(
                 {
                     "component": "VAlert",
@@ -423,41 +421,63 @@ class Re0Checkin(_PluginBase):
             )
             return body
 
+        table_headers = [
+            {"text": "时间", "class": "text-start ps-4"},
+            {"text": "类型", "class": "text-start ps-4"},
+            {"text": "触发", "class": "text-start ps-4"},
+            {"text": "状态", "class": "text-start ps-4"},
+            {"text": "详情", "class": "text-start ps-4"},
+        ]
+        header_row = {
+            "component": "thead",
+            "content": [
+                {
+                    "component": "th",
+                    "props": {"class": header["class"]},
+                    "text": header["text"],
+                }
+                for header in table_headers
+            ],
+        }
+        table_rows = []
+        for row in rows:
+            success = bool(row.get("success"))
+            cells = [
+                {"text": str(row.get("time") or "—"), "class": "whitespace-nowrap"},
+                {"text": str(row.get("type") or "—"), "class": ""},
+                {"text": str(row.get("trigger") or "—"), "class": ""},
+                {
+                    "text": str(row.get("status") or "—"),
+                    "class": "text-success" if success else "text-error",
+                },
+                {"text": str(row.get("detail") or "—"), "class": ""},
+            ]
+            row_content = []
+            for cell in cells:
+                item = {"component": "td", "text": cell["text"]}
+                if cell["class"]:
+                    item["props"] = {"class": cell["class"]}
+                row_content.append(item)
+            table_rows.append(
+                {"component": "tr", "props": {"class": "text-sm"}, "content": row_content}
+            )
+
         body.append(
             {
-                "component": "VCard",
-                "props": {"variant": "tonal", "class": "mb-2"},
+                "component": "VCol",
+                "props": {"cols": 12},
                 "content": [
                     {
-                        "component": "VCardTitle",
-                        "props": {"class": "text-subtitle-1"},
-                        "text": f"签到历史（共 {len(items)} 条，每页 {_PAGE_SIZE} 条）",
+                        "component": "div",
+                        "props": {"class": "text-subtitle-1 mb-2"},
+                        "text": f"签到历史（共 {len(rows)} 条）",
                     },
                     {
-                        "component": "VCardText",
+                        "component": "VTable",
+                        "props": {"hover": True},
                         "content": [
-                            {
-                                "component": "VDataTable",
-                                "props": {
-                                    "headers": [
-                                        {"title": "时间", "key": "time", "sortable": True},
-                                        {"title": "类型", "key": "type", "sortable": True},
-                                        {"title": "触发", "key": "trigger", "sortable": True},
-                                        {"title": "状态", "key": "status", "sortable": True},
-                                        {
-                                            "title": "详情",
-                                            "key": "detail",
-                                            "sortable": False,
-                                        },
-                                    ],
-                                    "items": items,
-                                    "items-per-page": _PAGE_SIZE,
-                                    "items-per-page-options": [10, 20, 50],
-                                    "density": "compact",
-                                    "hover": True,
-                                    "class": "text-sm",
-                                },
-                            }
+                            header_row,
+                            {"component": "tbody", "content": table_rows},
                         ],
                     },
                 ],
